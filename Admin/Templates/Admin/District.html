@@ -1,0 +1,230 @@
+{% extends 'Admin/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logis::District</title>
+</head>
+<style>
+    body {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        background-color: #ffffff; /* White background for the page */
+        color: #333333; /* Standard dark text color */
+        margin: 0;
+        padding: 0;
+    }
+    
+    /* Center-aligned container for the form */
+    .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    /* Table styling */
+    table {
+        width: 80%; /* Table width adjusted */
+        margin: 20px auto; /* Centered table */
+        border-collapse: collapse;
+        background-color: #ffffff;
+        border: 2px solid #ddd; /* Light grey border */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+    }
+    
+    th, td {
+        padding: 12px 15px; /* Adequate padding for cells */
+        text-align: left;
+        font-size: 14px;
+        vertical-align: middle;
+        border: 1px solid #ddd; /* Light grey border for cells */
+    }
+    
+    th {
+        background-color: #f4f4f4; /* Light grey background for header */
+        color: #555;
+        font-weight: bold;
+    }
+    
+    td {
+        background-color: #ffffff;
+        color: #666;
+    }
+    
+    /* Input fields styling */
+    input[type="text"] {
+        float:left;
+        width: 50%;
+        padding: 10px;
+        margin: 5px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    
+    select {
+    float:left; /* Align to the right */
+    width: 50%; /* Adjust the width as needed */
+    padding: 10px; /* Add padding for aesthetics */
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+    /* Submit button styling */
+    .btn_submit {
+        background-color: #28a745; /* Green background for button */
+        color: white; /* White text */
+        padding: 12px 24px; /* Button padding */
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        text-align: center;
+        cursor: pointer;
+        width: 20%; /* Adjust button width */
+        transition: background-color 0.3s ease;
+        display: inline-block; /* Makes the button inline-block for centering */
+    }
+    
+    /* Hover effect for the button */
+    .btn_submit:hover {
+        background-color: #218838; /* Darker green on hover */
+    }
+    
+    .btn_cancel {
+    background-color: #dc3545; /* Red background for cancel button */
+    color: white; /* White text */
+    padding: 12px 24px; /* Button padding */
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    width: 20%; /* Adjust button width */
+    transition: background-color 0.3s ease;
+    display: inline-block; /* Makes the button inline-block for centering */
+}
+
+ .btn_cancel:hover {
+    background-color: #c82333; /* Darker red when hovering */
+}
+    
+
+    /* Center-align the button in its container */
+    td {
+        text-align: center; /* Center the content in the td */
+    }
+    
+    /* Header styling */
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-top: 30px;
+    }
+    
+    /* Add responsive design */
+    @media (max-width: 768px) {
+        table {
+            width: 100%; /* Adjust table width for smaller screens */
+        }
+    
+        td, th {
+            font-size: 12px; /* Smaller font size for mobile */
+            padding: 10px; /* Reduced padding for mobile */
+        }
+    
+        input[type="text"] {
+            padding: 8px; /* Adjust padding for inputs on mobile */
+        }
+    
+        #btn_submit {
+            width: 80%; /* Adjust button width for mobile */
+        }
+    }
+    </style>
+<body>
+    <form method="POST">
+        {%csrf_token%}
+  <table border ="2">
+
+    <tr>
+        <td>country</td>
+            <td><select name="sel_country" id="sel_country">
+                <option value="">- - - -  select  - - - </option>
+            {% for i in countryData %}
+        <option
+        {% if i.id == edit.country_id %}
+        selected
+        {% endif %}
+         value ="{{i.id}}">{{i.country_name}}</option>  
+    {% endfor %}
+        </select></td>
+    </tr>
+
+    <tr>
+        <td>State</td>
+            <td><select name="sel_state" id="sel_state">
+                <option value="">- - - -  select  - - - </option>
+           
+        </select></td>
+    </tr>
+
+    <tr>
+        <td>District</td>
+        <td><input type="text" name="txt_dst" id="txt_dst" value="{{edit.district_name}}"  placeholder="Enter district" required ></td>
+    </tr>
+    <tr>
+        <td  align="center" colspan="2">
+            <input type="submit" name="btn_submit" value="Submit" class="btn_submit">
+            <input type="reset" name="btn_cancel" value="Cancel" class="btn_cancel">
+        </td>
+       
+  </table>
+  </form>
+  <table border="2">
+    <tr>
+        <td>SL NO</td>
+        <td>Country</td>
+        <td>state</td>
+        <td>District</td>
+        <td>Action</td>
+    </tr>
+    {% for i in District %}
+    <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{i.state.country.country_name}}</td>
+        <td>{{i.state.state_name}}</td>
+        <td>{{i.district_name}}</td>
+        <td><a href="{% url 'Admin:Deletedistrict' i.id %}">Delete</a>
+    </tr>
+        {% endfor %}
+</table>  
+</body>
+</html>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    
+    $("#sel_country").change(function(){
+        var did = $(this).val();
+        var ur ="{% url 'Admin:ajaxstate' %}"
+    $.ajax({
+            url:ur,
+            data: { did: did, },
+            success:function (data){
+            $("#sel_state").html(data);
+        },     
+        });
+    });
+
+
+
+    
+
+    
+
+
+</script>
+{% endblock content %}
+
+

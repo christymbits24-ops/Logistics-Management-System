@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="POST">
+        {%csrf_token%}
+        <table border="2">
+            <tr>
+                <td>Category</td>
+                <td><select name="sel_category" id="sel_category">
+                <option value="">- - - -  select  - - - </option>
+                {% for i in categoryData %}
+            <option
+            {% if i.id ==  edit.category_id %}
+                    selected
+                    {% endif %}
+             value ="{{i.id}}">{{i.category_name}}</option>  
+        {% endfor %}
+            </select></td>
+            </tr>
+            <tr>
+                <td>SubCategory</td>
+                <td><input type="text" name="txt_sub" id="txt_sub" value="{{edit.SubCategory_name}}"></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input type="submit" name="btn_submit" id="submit"></td>
+                
+            </tr>
+        </table>
+    </form>
+    <table border="2">
+        <tr>
+            <td>SL NO</td>
+            <td>Category</td>
+            <td>SubCategory</td>
+            <td>Action</td>
+        </tr>
+        {% for i in SubCategory %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.Category.category_name}}</td>
+            <td>{{i.SubCategory_name}}</td>
+            <td><a href="{% url 'Admin:DeleteSubCategory' i.id %}">Delete</a>
+                <a href="{% url 'Admin:editsubcategory' i.id %}">Edit</a></td>
+        </tr>
+            {% endfor %}
+    </table>  
+</body>
+</html>

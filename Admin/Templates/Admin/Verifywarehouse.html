@@ -1,0 +1,162 @@
+{% extends 'Admin/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        background-color: white;
+        font-family: Arial, sans-serif;
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+    font-family: 'Times New Roman', Times, serif; /* Specifies Times New Roman font */
+    color: #0056b3;
+    text-align: center;
+    padding-top: 20px;
+}
+    table {
+        width: 90%;
+        margin: 20px auto;
+        border-collapse: collapse;
+        border: 2px solid #ddd;
+    }
+    th, td {
+        padding: 10px;
+        text-align: left;
+        border: 1px solid #ddd;
+    }
+    th {
+        background-color: #f2f2f2;
+    }
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+    tr:hover {
+        background-color: #f1f1f1;
+    }
+    td a {
+        color: #007bff;
+        text-decoration: none;
+        padding: 5px 10px;
+        border-radius: 5px;
+    }
+    td a:hover {
+        background-color: #f1f1f1;
+    }
+    form {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<body>
+    <form method="POST">
+        <h1 align="center">Warehouse Verification </h1> 
+        {%csrf_token%}
+       <table table border="2">
+            <tr>
+            <td>SLNO</td>
+            <td>NAME</td>
+            <td>CONTACT</td>
+            <td>PHOTO</td>
+            <td>COUNTRY</td>
+            <td>STATE</td>
+            <td>DISTRICT</td>
+            <td>PLACE</td>
+            <td>ACTION</td>
+            </tr>
+            {% for i in warehouse %}
+            <tr>
+             <td>{{forloop.counter}}</td>
+            <td>{{i.warehouse_name}}</td>
+            <td>{{i.warehouse_contact}}</td>
+            <td>{{i.warehouse_photo}}</td>
+            <td>{{i.place.district.state.country.country_name}}</td>
+            <td>{{i.place.district.state.state_name}}</td>
+            <td>{{i.place.district.district_name}}</td>
+            <td>{{i.place.place_name}}</td>
+            <td><a href="{% url 'Admin:acceptedwarehouse' i.id %}">Accept</a>
+                <a href="{% url 'Admin:rejectedwarehouse' i.id %}">Reject</a></td>
+            </tr>
+            {% endfor %}
+       </table>
+
+       <h1 align="center">Accepted List</h1> 
+       {%csrf_token%}
+      <table table border="2">
+           <tr>
+           <td>SLNO</td>
+           <td>NAME</td>
+           <td>CONTACT</td>
+           <td>PHOTO</td>
+           <td>COUNTRY</td>
+            <td>STATE</td>
+           <td>DISTRICT</td>
+           <td>PLACE</td>
+           <td>ACTION</td>
+           </tr>
+           {% for i in accepted %}
+           <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.warehouse_name}}</td>
+            <td>{{i.warehouse_contact}}</td>
+            <td>{{i.warehouse_photo}}</td>
+            <td>{{i.place.district.state.country.country_name}}</td>
+            <td>{{i.place.district.state.state_name}}</td>
+            <td>{{i.place.district.district_name}}</td>
+            <td>{{i.place.place_name}}</td>
+           <td><a href="{% url 'Admin:rejectedwarehouse' i.id %}">Reject</a></td>
+           </tr>
+           {% endfor %}
+      </table>
+
+      <h1 align="center">Rejected List</h1> 
+        {%csrf_token%}
+       <table table border="2">
+            <tr>
+            <td>SLNO</td>
+            <td>NAME</td>
+            <td>CONTACT</td>
+            <td>PHOTO</td>
+            <td>COUNTRY</td>
+            <td>STATE</td>
+            <td>DISTRICT</td>
+            <td>PLACE</td>
+            <td>ACTION</td>
+            </tr>
+            {% for i in rejected %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.warehouse_name}}</td>
+                <td>{{i.warehouse_contact}}</td>
+                <td>{{i.warehouse_photo}}</td>
+                <td>{{i.place.district.state.country.country_name}}</td>
+                <td>{{i.place.district.state.state_name}}</td>
+                <td>{{i.place.district.district_name}}</td>
+                <td>{{i.place.place_name}}</td>
+            <td><a href="{% url 'Admin:acceptedwarehouse' i.id %}">Accept</a>
+            </tr>
+            {% endfor %}
+       </table>
+    </form> 
+</body>
+</html>
+
+
+{% endblock content %}
+
+
+
+
+

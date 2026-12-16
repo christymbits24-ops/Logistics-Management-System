@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="POST">
+        <h1 align="center">Rejected List</h1> 
+        {%csrf_token%}
+       <table table border="2">
+            <tr>
+            <td>SLNO</td>
+            <td>NAME</td>
+            <td>EMAIL</td>
+            <td>CONTACT</td>
+            <td>PHOTO</td>
+            <td>PROOF</td>
+            <td>DISTRICT</td>
+            <td>PLACE</td>
+            <td>ACTION</td>
+            </tr>
+            {% for i in accept %}
+            <tr>
+             <td>{{forloop.counter}}</td>
+            <td>{{i.agency_name}}</td>
+            <td>{{i.agency_email}}</td>
+            <td>{{i.agency_contact}}</td>
+            <td>{{i.agency_photo}}</td>
+            <td>{{i.agency_proof}}</td>
+            <td>{{i.place.district.district_name}}</td>
+            <td>{{i.place.place_name}}</td>
+            <td><a href="{% url 'Admin:acceptagency' i.id %}">Accept</a>
+            </tr>
+            {% endfor %}
+       </table>
+    </form> 
+</body>
+</html>

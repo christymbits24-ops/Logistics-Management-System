@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="POST">
+        {%csrf_token%}
+        <table border="2">
+            <tr>
+                <td>Category</td>
+                <td><input type="text" name="txt_cgy" id="txt_cgy"value="{{edit.category_name}}"></td>
+            </tr>
+            <tr>
+                <td colspan ="2" align="center"> <input type="submit" name="btn_submit" value="Add"></td>
+                
+            </tr>
+           
+        </table>
+    </form>
+    <table border="2">
+        <tr>
+            <td>SL NO</td>
+            <td>Category</td>
+            <td>Action</td>
+        </tr>
+        {% for i in Category %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.category_name}}</td>
+            <td><a href="{% url 'Admin:Deletecategory' i.id %}">Delete</a>
+                <a href="{% url 'Admin:editcategory' i.id %}">Edit</a></td></td>
+        </tr>
+            {% endfor %}
+    </table>  
+</body>
+</html>

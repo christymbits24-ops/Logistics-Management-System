@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    /* Set background color and text style */
+    body {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        background-color: #fafafa;
+        color: #333333; /* Standard dark text color */
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Container for the page */
+    .container {
+        width: 90%;
+        max-width: 800px; /* Reduced max-width for smaller table */
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* Table styling */
+    table {
+        width: 40%; /* Reduced width of the table */
+        margin: 20px auto; /* Centered table */
+        border-collapse: collapse;
+        background-color: #ffffff;
+        border: 1px solid #ddd; /* Light grey border */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+        padding: 10px; /* Padding for cells */
+        text-align: center;
+        font-size: 14px;
+        vertical-align: middle;
+    }
+
+    /* Input fields */
+    input[type="text"] {
+        width: 90%; /* Reduce width to fit within the table */
+        padding: 8px; /* Reduced padding */
+        margin: 5px 0;
+        border: 1px solid #ccc; /* Light grey border for inputs */
+        border-radius: 5px;
+        box-sizing: border-box; /* Ensure padding and border are inside the width */
+    }
+
+    /* Table headers styling */
+    th {
+        background-color: #f4f4f4; /* Light grey background for header */
+        color: #555;
+        font-weight: bold;
+    }
+
+    td {
+        background-color: #ffffff;
+        color: #666;
+    }
+
+    /* Submit button styling */
+    .btn_submit {
+        background-color: #28a745; /* Green background for button */
+        color: white; /* White text */
+        padding: 12px 24px; /* Button padding */
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        text-align: center;
+        cursor: pointer;
+        width: 20%; /* Adjust button width */
+        transition: background-color 0.3s ease;
+        display: inline-block; /* Makes the button inline-block for centering */
+    }
+    
+    /* Hover effect for the button */
+    .btn_submit:hover {
+        background-color: #218838; /* Darker green on hover */
+    }
+    .btn_cancel {
+    background-color: #dc3545; /* Red background for cancel button */
+    color: white; /* White text */
+    padding: 12px 24px; /* Button padding */
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    width: 20%; /* Adjust button width */
+    transition: background-color 0.3s ease;
+    display: inline-block; /* Makes the button inline-block for centering */
+}
+
+  .btn_cancel:hover {
+    background-color: #c82333; /* Darker red when hovering */
+}
+    
+
+    /* Center-align the form */
+    form {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    /* Add responsive design */
+    @media (max-width: 768px) {
+        table {
+            width: 80%; /* Adjust table width for smaller screens */
+        }
+
+        td, th {
+            font-size: 12px; /* Smaller font size for mobile */
+            padding: 8px; /* Reduced padding for mobile */
+        }
+
+        input[type="text"] {
+            padding: 8px; /* Adjust padding for inputs on mobile */
+            width: 100%; /* Make input fields full width for mobile */
+        }
+
+        #submit {
+            width: 80%; /* Make the button width bigger for mobile */
+        }
+    }
+</style>
+
+<body>
+   <form method="POST">
+    <h1 align="center"></h1> 
+    {% csrf_token %}
+<table border="2" align="center">
+    <tr>
+        <td>Name</td>
+        <td><input type="text" name="txt_agname" id="txt_agname" value="{{edit.agency_name}}" ></td>
+    </tr>
+    <tr>
+        <td>Email</td>
+        <td><input type="text" name="txt_agemail" id="txt_agemail" value="{{edit.agency_email}}"></td>
+    </tr>
+    <tr>
+        <td>password</td>
+        <td><input type="text" name="txt_agpassword" id="txt_agpassword" value="{{edit.agency_password}}" ></td>
+    </tr>
+    <tr>
+        <td>contact</td>
+        <td><input type="text" name="txt_agcontact" id="txt_agcontact" value="{{edit.agency_contact}}"></td>
+    </tr>
+    
+    <td colspan="2" align="center">
+        <input type="submit" name="btn_submit" value="Submit" class="btn_submit">
+        <input type="reset" name="btn_cancel" value="Cancel" class="btn_cancel">
+    </td>
+</table>
+   </form> 
+</body>
+</html>

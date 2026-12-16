@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    /* Set background color and text style */
+    body {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        background-color: #ffffff; /* White background for the page */
+        color: #333333; /* Standard dark text color */
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Container for the page */
+    .container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* Table styling */
+    table {
+        width: 90%; /* Table width adjusted */
+        margin: 20px auto; /* Centered table */
+        border-collapse: collapse;
+        background-color: #ffffff;
+        border: 1px solid #ddd; /* Light grey border */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+        padding: 12px 15px; /* Adequate padding for cells */
+        text-align: left;
+        font-size: 14px;
+        vertical-align: middle;
+        border: 1px solid #ddd; /* Light grey border for cells */
+    }
+
+    th {
+        background-color: #f4f4f4; /* Light grey background for header */
+        color: #555;
+        font-weight: bold;
+    }
+
+    td {
+        background-color: #ffffff;
+        color: #666;
+    }
+
+    /* Button styling */
+    a {
+        display: inline-block;
+        color: #fff; /* White text */
+        background-color: #28a745; /* Green background for buttons */
+        padding: 10px 15px; /* Padding for buttons */
+        margin: 5px; /* Space between the buttons */
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 5px; /* Rounded corners */
+        text-align: center;
+        transition: background-color 0.3s ease;
+    }
+
+    /* Hover effect for the buttons */
+    a:hover {
+        background-color: #218838; /* Darker green on hover */
+    }
+
+    /* Header styling */
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-top: 30px;
+    }
+
+    /* Add responsive design */
+    @media (max-width: 768px) {
+        table {
+            width: 100%; /* Adjust table width for smaller screens */
+        }
+
+        td, th {
+            font-size: 12px; /* Smaller font size for mobile */
+            padding: 10px; /* Reduced padding for mobile */
+        }
+
+        a {
+            padding: 8px 12px; /* Smaller padding for links on mobile */
+        }
+    }
+</style>
+<body>
+    <form method="POST">
+        <h1 align="center"> VERIFY PACKAGEHEAD </h1> 
+        {%csrf_token%}
+        <table align="center" border="2"><br><br>
+            <tr>
+                <td>SL NO</td>
+                <td>Details</td>
+                <td>Address</td>
+                <td>Travel</td>
+                <td>Country</td>
+                <td>State</td>
+                <td>District</td>
+                <td>Place</td>
+                <td>Action</td>
+            </tr>
+            {% for i in package  %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.packagehead_details}}</td>
+                <td>{{i.packagehead_address}}</td>
+                <td>{{i.travel.type_name}}</td>
+                <td>{{i.place.district.state.country.country_name}}</td>
+                <td>{{i.place.district.state.state_name}}</td>
+                <td>{{i.place.district.district_name}}</td>
+                <td>{{i.place.place_name}}</td>
+                <td>
+                    {%  if i.packagehead_status == 0 %}
+                    
+                    <a href="{% url 'Agency:acceptpackagehead' i.id %}">Accept</a>
+                    <a href="{% url 'Agency:rejectpackagehead' i.id %}">Reject</a>
+                    {% elif i.packagehead_status == 1 %}
+                    <a href="{% url 'Agency:shippackagehead' i.id %}">packaging</a>
+                    {% elif i.packagehead_status == 3 %}
+
+                    <a href="{% url 'Agency:arrivepackagehead' i.id %}">Transit</a>
+                    {% elif i.packagehead_status == 4 %}
+
+                    <a href="{% url 'Agency:deliveredpackagehead' i.id %}">delivered</a>
+                    {% elif i.packagehead_status == 5 %}
+                    Completed
+                    {%  else %}
+                    Rejected
+                    
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+       </table>
+
+       <a href="{% url 'Agency:home' %}">Home</a>
+    </form>
+</body>
+</html>

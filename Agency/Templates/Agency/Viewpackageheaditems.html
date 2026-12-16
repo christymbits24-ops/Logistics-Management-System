@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="POST" enctype="multipart/form-data">
+        <h1 align="center"> View package items</h1> 
+        {%csrf_token%}
+        <table align="center" border="2"><br><br>
+            <tr>
+                <td>SL NO</td>
+                <td>Name</td>
+                <td>Details</td>
+                <td>Quantity</td>
+                <td>photo</td>
+                <td>Weight</td>
+            </tr>
+            {% for i in items  %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.packageitem_name}}</td>
+                <td>{{i.packageitem_details}}</td>
+                <td>{{i.packageitem_quantity}}</td>
+                <td><img src="{{i.packageitem_photo.url}}"width="150" height="150"></td>
+                <td>{{i.packageitem_weight}}</td>
+            </tr>
+            {% endfor %}
+       </table>

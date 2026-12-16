@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    /* Set background color and text style */
+    body {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        background-color: #fafafa;
+        color: #333333; /* Standard dark text color */
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Container for the page */
+    .container {
+        width: 90%;
+        max-width: 1000px; /* Reduced max width for smaller table */
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* Table styling */
+    table {
+        width: 50%; /* Reduced table width */
+        margin: 20px auto; /* Centered table */
+        border-collapse: collapse;
+        background-color: #ffffff;
+        border: 1px solid #ddd; /* Light grey border */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+        padding: 10px; /* Reduced padding */
+        text-align:center;
+        font-size: 14px; /* Reduced font size */
+        vertical-align: middle;
+    }
+
+    th {
+        background-color: #f4f4f4; /* Light grey background for header */
+        color: #555; /* Darker text color */
+        font-weight: bold;
+    }
+
+    td {
+        background-color: #ffffff;
+        color: #666; /* Slightly lighter text for cells */
+    }
+
+    /* Links styling */
+    td a {
+        color: #007BFF; /* Standard blue links */
+        text-decoration: none;
+        font-weight: bold;
+        padding: 6px 12px; /* Smaller padding for links */
+        border: 1px solid #007BFF;
+        border-radius: 5px;
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    td a:hover {
+        background-color: #007BFF;
+        color: white;
+    }
+
+    /* Image styling */
+    img {
+        border-radius: 8px;
+        border: 2px solid #ddd; /* Light grey border around image */
+        max-width: 100%;
+        height: auto;
+        margin-bottom: 15px;
+    }
+
+    /* Form styling */
+    form {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    /* Table cell headers styling */
+    td[colspan="2"] {
+        text-align: center;
+        padding: 10px 0; /* Reduced padding for this cell */
+    }
+
+    /* Styling for the bottom buttons */
+    td a {
+        display: inline-block;
+        color: #fff; /* White text */
+        background-color: #28a745; /* Green background */
+        padding: 12px 24px; /* More padding for buttons */
+        margin: 5px; /* Space between the buttons */
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 5px; /* Rounded corners */
+        text-align: center;
+        border: 1px solid #28a745; /* Green border */
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Hover effect for the buttons */
+    td a:hover {
+        background-color: #218838; /* Darker green on hover */
+        color: white;
+    }
+
+    /* For Change Password button (additional specific styling) */
+    td a.change-password-button {
+        background-color: #007bff; /* Blue background */
+        border: 1px solid #007bff; /* Blue border */
+    }
+
+    td a.change-password-button:hover {
+        background-color: #0056b3; /* Darker blue on hover */
+        color: white;
+    }
+
+    /* Add responsive design */
+    @media (max-width: 768px) {
+        table {
+            width: 90%; /* Adjust table width for smaller screens */
+        }
+
+        td, th {
+            font-size: 12px; /* Smaller font size for mobile */
+            padding: 8px; /* Reduced padding for mobile */
+        }
+
+        td a {
+            padding: 8px 16px; /* Slightly bigger padding for better touch targets on mobile */
+        }
+    }
+</style>
+
+
+<body>
+    <form method="POST">
+        {% csrf_token %}
+      <table border="2">
+        
+        <tr>
+            
+            <td colspan="2" align="center"><image src="{{agency.agency_photo.url}}" width="300" height="300"></td>
+        </tr>
+        
+        <tr>
+            <td>Name</td>
+            <td>{{agency.agency_name}}</td>
+        </tr>
+
+       
+        <tr>
+            <td>Email</td>
+            <td>{{agency.agency_email}}</td>
+        </tr>
+        <tr>
+            <td>Contact</td>
+            <td>{{agency.agency_contact}}</td>
+        </tr>
+        
+        <tr>
+            <td>country</td>
+            <td>{{agency.place.district.state.country.country_name}}</td>
+        </tr>
+        <tr>
+            <td>state</td>
+            <td>{{agency.place.district.state.state_name}}</td>
+        </tr>
+        <tr>
+            <td>District</td>
+            <td>{{agency.place.district.district_name}}</td>
+        </tr>
+        <tr>
+            <td>place</td>
+            <td>{{agency.place.place_name}}</td>
+        </tr>
+        <tr>
+            
+            <td colspan="2" align="center">
+                <a href="{% url 'Agency:editProfile' %}">EDIT PROFILE</a>
+                <a href="{% url 'Agency:changepassword' %}">CHANGE PASSWORD</a>
+            </td>
+        </tr>
+      </table>
+
+      <a href="{% url 'Agency:home' %}">Home</a>
+
+    </form>
+</body>
+</html>

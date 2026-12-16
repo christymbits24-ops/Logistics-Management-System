@@ -1,0 +1,139 @@
+{% extends 'Admin/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        background-color: #ffffff; /* White background for the page */
+        color: #333333; /* Standard dark text color */
+        margin: 0;
+        padding: 0;
+    }
+    
+    /* Center-aligned container for the form */
+    .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    /* Table styling */
+    table {
+        width: 80%; /* Table width adjusted */
+        margin: 20px auto; /* Centered table */
+        border-collapse: collapse;
+        background-color: #ffffff;
+        border: 2px solid #ddd; /* Light grey border */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+    }
+    
+    th, td {
+        padding: 12px 15px; /* Adequate padding for cells */
+        text-align: left;
+        font-size: 14px;
+        vertical-align: middle;
+        border: 1px solid #ddd; /* Light grey border for cells */
+    }
+    
+    th {
+        background-color: #f4f4f4; /* Light grey background for header */
+        color: #555;
+        font-weight: bold;
+    }
+    
+    td {
+        background-color: #ffffff;
+        color: #666;
+    }
+    
+    /* Input fields styling */
+    input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        margin: 5px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    
+    /* Submit button styling */
+    #btn_submit {
+        background-color: #28a745; /* Green background for button */
+        color: white; /* White text */
+        padding: 12px 24px; /* Button padding */
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        text-align: center;
+        cursor: pointer;
+        width: 50%; /* Adjust button width */
+        transition: background-color 0.3s ease;
+        display: inline-block; /* Makes the button inline-block for centering */
+    }
+    
+    /* Hover effect for the button */
+    #btn_submit:hover {
+        background-color: #218838; /* Darker green on hover */
+    }
+    
+    /* Center-align the button in its container */
+    td {
+        text-align: center; /* Center the content in the td */
+    }
+    
+    /* Header styling */
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-top: 30px;
+    }
+    
+    /* Add responsive design */
+    @media (max-width: 768px) {
+        table {
+            width: 100%; /* Adjust table width for smaller screens */
+        }
+    
+        td, th {
+            font-size: 12px; /* Smaller font size for mobile */
+            padding: 10px; /* Reduced padding for mobile */
+        }
+    
+        input[type="text"] {
+            padding: 8px; /* Adjust padding for inputs on mobile */
+        }
+    
+        #btn_submit {
+            width: 80%; /* Adjust button width for mobile */
+        }
+    }
+    </style>
+<body>
+    <form method="POST">
+        <h1 align="center"> Verification Of insurances  </h1> 
+        {%csrf_token%}
+        <table align="center" border="2"><br><br>
+            <tr>
+                <td>SL NO</td>
+                <td>packagehead details</td>
+                <td>Address</td>
+                <td>Duration</td>
+                <td>Action</td>
+            </tr>
+            {% for i in  insurance %}
+            <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.package.packagehead_details}}</td>
+            <td>{{i.package.packagehead_address}}</td>
+            <td>{{i.insurance_duration}}</td>
+            <td><a href="{% url 'Admin:amount' i.id  %}">Add Amount</a></td>
+        </tr>
+        {% endfor %}
+</table>
+{% endblock content %}
